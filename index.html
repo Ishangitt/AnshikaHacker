@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RuralShield — Cybersecurity Framework for Rural Digital Banking</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="goHome()" style="cursor:pointer;">
+      <span class="logo-icon">🛡</span>
+      <span class="logo-text">Rural<strong>Shield</strong></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="navTo('home')" class="nav-link" data-key="nav_home">Home</a></li>
+      <li><a href="#" onclick="navTo('features')" class="nav-link" data-key="nav_features">Features</a></li>
+      <li><a href="#" onclick="navTo('how-it-works')" class="nav-link" data-key="nav_how">How It Works</a></li>
+      <li><a href="#" onclick="showSection('login')" class="nav-link nav-cta" data-key="nav_login">Login →</a></li>
+      <!-- Language Toggle -->
+      <li>
+        <button class="lang-toggle" id="lang-toggle-btn" onclick="toggleLanguage()">
+          <span class="lang-icon">🌐</span>
+          <span id="lang-label">हिंदी</span>
+        </button>
+      </li>
+    </ul>
+    <div class="nav-right-mobile">
+      <button class="lang-toggle lang-toggle-sm" onclick="toggleLanguage()">
+        <span class="lang-icon">🌐</span>
+        <span id="lang-label-mobile">हिंदी</span>
+      </button>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== LANDING PAGE ===================== -->
+<div id="landing">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-key="hero_badge">🔒 Cybersecurity Awareness Initiative</div>
+      <h1 class="hero-title" data-key="hero_title">
+        Protecting <span class="highlight">Rural India</span><br/>from Digital Fraud
+      </h1>
+      <p class="hero-sub" data-key="hero_sub">
+        A comprehensive cybersecurity framework designed for rural banking users —
+        detect fraud, identify phishing, and stay safe online.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="showSection('login')" data-key="hero_cta">Get Started →</button>
+        <a href="#features" class="btn btn-outline" data-key="hero_learn">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">₹1.2T</span>
+          <span class="stat-label" data-key="stat1">Lost to cyber fraud annually</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">68%</span>
+          <span class="stat-label" data-key="stat2">Victims in rural areas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3x</span>
+          <span class="stat-label" data-key="stat3">Rise in UPI fraud since 2021</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shield-ring ring-1"></div>
+      <div class="shield-ring ring-2"></div>
+      <div class="shield-ring ring-3"></div>
+      <div class="shield-core">🛡</div>
+      <div class="orbit-dot dot-1">⚠️</div>
+      <div class="orbit-dot dot-2">🔐</div>
+      <div class="orbit-dot dot-3">✅</div>
+    </div>
+  </section>
+
+  <!-- PROBLEM STATEMENT -->
+  <section class="section problem-section" id="problem">
+    <div class="section-inner">
+      <div class="section-label" data-key="prob_label">The Problem</div>
+      <h2 class="section-title" data-key="prob_title">Why Rural Banking Users Are at Risk</h2>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="prob-icon">📱</div>
+          <h3 data-key="prob1_h">Rapid Digital Adoption</h3>
+          <p data-key="prob1_p">Rural users are rapidly adopting UPI and mobile banking without adequate cybersecurity education.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-icon">🎣</div>
+          <h3 data-key="prob2_h">Phishing Attacks</h3>
+          <p data-key="prob2_p">Fraudsters send fake SMS and WhatsApp links disguised as bank notifications to steal credentials.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-icon">📞</div>
+          <h3 data-key="prob3_h">OTP Fraud</h3>
+          <p data-key="prob3_p">Scammers pose as bank officials and trick users into sharing One-Time Passwords over phone calls.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-icon">🏆</div>
+          <h3 data-key="prob4_h">Lottery &amp; Prize Scams</h3>
+          <p data-key="prob4_p">Fake lottery and reward schemes lure rural users into transferring money to fraudulent UPI IDs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features-section" id="features">
+    <div class="section-inner">
+      <div class="section-label" data-key="feat_label">What We Offer</div>
+      <h2 class="section-title" data-key="feat_title">Powerful Security Features</h2>
+      <div class="features-grid">
+        <div class="feature-card fc-blue">
+          <div class="fc-icon">🔍</div>
+          <h3 data-key="feat1_h">Fraud Detection</h3>
+          <p data-key="feat1_p">Simulate UPI transactions and detect potentially fraudulent activities before you send money.</p>
+          <div class="fc-tag" data-key="feat1_tag">AI-Powered Rules</div>
+        </div>
+        <div class="feature-card fc-red">
+          <div class="fc-icon">🕵️</div>
+          <h3 data-key="feat2_h">Phishing Link Checker</h3>
+          <p data-key="feat2_p">Paste any suspicious URL and instantly know whether it's a phishing attempt or safe to visit.</p>
+          <div class="fc-tag" data-key="feat2_tag">Real-time Analysis</div>
+        </div>
+        <div class="feature-card fc-green">
+          <div class="fc-icon">📚</div>
+          <h3 data-key="feat3_h">Awareness Tips</h3>
+          <p data-key="feat3_p">Simple, easy-to-understand cybersecurity tips tailored for rural digital banking users.</p>
+          <div class="fc-tag" data-key="feat3_tag">Multilingual Ready</div>
+        </div>
+        <div class="feature-card fc-orange">
+          <div class="fc-icon">🔔</div>
+          <h3 data-key="feat4_h">Security Alerts</h3>
+          <p data-key="feat4_p">View simulated real-time alerts for suspicious activities, blocked logins, and verified transactions.</p>
+          <div class="fc-tag" data-key="feat4_tag">Live Feed</div>
+        </div>
+        <div class="feature-card fc-purple">
+          <div class="fc-icon">📲</div>
+          <h3 data-key="feat5_h">OTP Simulation</h3>
+          <p data-key="feat5_p">Experience how OTP-based authentication works and learn what to never share with strangers.</p>
+          <div class="fc-tag" data-key="feat5_tag">Secure Login</div>
+        </div>
+        <div class="feature-card fc-teal">
+          <div class="fc-icon">🛡</div>
+          <h3 data-key="feat6_h">Security Dashboard</h3>
+          <p data-key="feat6_p">A unified dashboard showing your security status, risk score, and recent activity at a glance.</p>
+          <div class="fc-tag" data-key="feat6_tag">Centralized View</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section howit-section" id="how-it-works">
+    <div class="section-inner">
+      <div class="section-label" data-key="how_label">Process</div>
+      <h2 class="section-title" data-key="how_title">How RuralShield Works</h2>
+      <div class="steps-timeline">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3 data-key="step1_h">Login Securely</h3>
+            <p data-key="step1_p">Enter your mobile number and verify with a simulated OTP. No passwords to remember.</p>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3 data-key="step2_h">Simulate Transactions</h3>
+            <p data-key="step2_p">Enter receiver details and amount. Our engine instantly checks for fraud patterns.</p>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3 data-key="step3_h">Check Suspicious Links</h3>
+            <p data-key="step3_p">Paste any URL you received via SMS or WhatsApp to verify if it's phishing or safe.</p>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3 data-key="step4_h">Learn &amp; Stay Safe</h3>
+            <p data-key="step4_p">Browse awareness tips and security alerts to build your cybersecurity knowledge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">🛡 RuralShield</div>
+      <p data-key="footer_tagline">Protecting rural India's digital future — one transaction at a time.</p>
+      <div class="footer-note" data-key="footer_note">⚠ Prototype for educational purposes only. Not a real banking product.</div>
+    </div>
+  </footer>
+
+</div><!-- end #landing -->
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login" class="page-section hidden">
+  <div class="auth-bg"><div class="auth-grid"></div></div>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <button class="back-btn" onclick="showSection('landing')" data-key="back_btn">← Back</button>
+        <div class="auth-logo">🛡</div>
+        <h2 data-key="login_title">RuralShield Login</h2>
+        <p data-key="login_sub">Secure OTP-based authentication</p>
+      </div>
+      <!-- Step 1: Mobile -->
+      <div id="step-mobile">
+        <div class="form-group">
+          <label data-key="mobile_label">Mobile Number</label>
+          <div class="input-row">
+            <span class="input-prefix">+91</span>
+            <input type="tel" id="mobile-input" data-key-placeholder="mobile_placeholder" placeholder="Enter 10-digit mobile number" maxlength="10"/>
+          </div>
+          <span class="error-msg" id="mobile-error"></span>
+        </div>
+        <button class="btn btn-primary full-width" onclick="sendOTP()" data-key="send_otp_btn">Send OTP →</button>
+        <div class="demo-hint" id="otp-demo-box" style="display:none;">
+          <span data-key="demo_otp_label">📱 Demo OTP:</span> <strong id="demo-otp-display"></strong>
+        </div>
+      </div>
+      <!-- Step 2: OTP -->
+      <div id="step-otp" style="display:none;">
+        <div class="otp-sent-info">
+          <span data-key="otp_sent">✅ OTP sent to +91</span> <span id="otp-mobile-display"></span>
+        </div>
+        <div class="form-group">
+          <label data-key="otp_label">Enter OTP</label>
+          <div class="otp-inputs">
+            <input type="tel" class="otp-digit" maxlength="1" id="otp0"/>
+            <input type="tel" class="otp-digit" maxlength="1" id="otp1"/>
+            <input type="tel" class="otp-digit" maxlength="1" id="otp2"/>
+            <input type="tel" class="otp-digit" maxlength="1" id="otp3"/>
+          </div>
+          <span class="error-msg" id="otp-error"></span>
+        </div>
+        <button class="btn btn-primary full-width" onclick="verifyOTP()" data-key="verify_btn">Verify &amp; Login →</button>
+        <button class="btn btn-ghost full-width" onclick="resendOTP()" data-key="resend_btn">Resend OTP</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div id="dashboard" class="page-section hidden">
+  <nav class="dash-nav">
+    <div class="dash-nav-inner">
+      <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <span class="logo-text">Rural<strong>Shield</strong></span>
+      </div>
+      <div class="dash-user">
+        <span class="user-badge" data-key="secured_badge">🟢 Secured</span>
+        <span class="user-mobile" id="dash-mobile-display"></span>
+        <!-- Language toggle in dashboard -->
+        <button class="lang-toggle" onclick="toggleLanguage()">
+          <span class="lang-icon">🌐</span>
+          <span id="lang-label-dash">हिंदी</span>
+        </button>
+        <button class="btn-danger" onclick="logout()" data-key="logout_btn">⏻ Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-container">
+    <!-- Welcome Bar -->
+    <div class="welcome-bar">
+      <div>
+        <h2 class="welcome-title" data-key="dash_title">Security Dashboard</h2>
+        <p class="welcome-sub" data-key="dash_sub">Stay protected. Monitor your digital safety in real-time.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:1.5rem;">
+        <div class="risk-meter">
+          <div class="risk-label" data-key="risk_label">Risk Level</div>
+          <div class="risk-value low" data-key="risk_val">LOW</div>
+        </div>
+        <button class="btn-danger" onclick="logout()" data-key="logout_btn2">⏻ Logout</button>
+      </div>
+    </div>
+
+    <!-- Quick Cards -->
+    <div class="quick-cards">
+      <div class="quick-card qc-blue" onclick="openTool('fraud')">
+        <div class="qc-icon">🔍</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_fraud_title">Fraud Detector</div>
+          <div class="qc-sub" data-key="qc_fraud_sub">Simulate a transaction</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-red" onclick="openTool('phishing')">
+        <div class="qc-icon">🕵️</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_phish_title">Phishing Checker</div>
+          <div class="qc-sub" data-key="qc_phish_sub">Check suspicious links</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-green" onclick="openTool('tips')">
+        <div class="qc-icon">📚</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_tips_title">Awareness Tips</div>
+          <div class="qc-sub" data-key="qc_tips_sub">Learn to stay safe</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-orange" onclick="openTool('alerts')">
+        <div class="qc-icon">🔔</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_alert_title">Security Alerts</div>
+          <div class="qc-sub" data-key="qc_alert_sub">View recent activity</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-teal" onclick="openTool('history')">
+        <div class="qc-icon">🏦</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_hist_title">Account Activity</div>
+          <div class="qc-sub" data-key="qc_hist_sub">Check transaction history</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Tool Panels -->
+    <div class="tool-panels">
+
+      <!-- FRAUD DETECTION -->
+      <div class="tool-panel" id="tool-fraud">
+        <div class="panel-header">
+          <h3 data-key="fraud_panel_h">🔍 Fraud Detection Simulator</h3>
+          <p data-key="fraud_panel_sub">Enter transaction details to check for potential fraud</p>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label data-key="recv_name_label">Receiver Name</label>
+            <input type="text" id="recv-name" data-key-placeholder="recv_name_ph" placeholder="e.g. Ramesh Kumar"/>
+            <span class="error-msg" id="recv-name-error"></span>
+          </div>
+          <div class="form-group">
+            <label data-key="recv_upi_label">Receiver UPI ID</label>
+            <input type="text" id="recv-upi" data-key-placeholder="recv_upi_ph" placeholder="e.g. ramesh@upi"/>
+            <span class="error-msg" id="recv-upi-error"></span>
+          </div>
+          <div class="form-group">
+            <label data-key="amount_label">Amount (₹)</label>
+            <input type="text" id="trans-amount" data-key-placeholder="amount_ph" placeholder="e.g. 500"/>
+            <span class="error-msg" id="trans-amount-error"></span>
+          </div>
+          <button class="btn btn-primary" onclick="checkFraud()" data-key="check_txn_btn">Check Transaction →</button>
+          <div class="result-box" id="fraud-result" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- PHISHING -->
+      <div class="tool-panel hidden" id="tool-phishing">
+        <div class="panel-header">
+          <h3 data-key="phish_panel_h">🕵️ Phishing Link Checker</h3>
+          <p data-key="phish_panel_sub">Paste a URL to check if it's safe or a phishing attempt</p>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label data-key="url_label">Suspicious URL</label>
+            <input type="text" id="phishing-url" data-key-placeholder="url_ph" placeholder="https://example.com"/>
+            <span class="error-msg" id="phishing-url-error"></span>
+          </div>
+          <button class="btn btn-primary" onclick="checkPhishing()" data-key="analyze_btn">Analyze Link →</button>
+          <div class="result-box" id="phishing-result" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div class="tool-panel hidden" id="tool-tips">
+        <div class="panel-header">
+          <h3 data-key="tips_panel_h">📚 Rural Cybersecurity Awareness</h3>
+          <p data-key="tips_panel_sub">Simple tips to keep your digital money safe</p>
+        </div>
+        <div class="panel-body">
+          <div class="tips-grid">
+            <div class="tip-card">
+              <div class="tip-icon">🚫</div>
+              <h4 data-key="tip1_h">Never Share Your OTP</h4>
+              <p data-key="tip1_p">Your OTP is private. Never share it with anyone — not even someone claiming to be from your bank.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">📞</div>
+              <h4 data-key="tip2_h">Banks Never Call for OTP</h4>
+              <p data-key="tip2_p">Legitimate banks never ask for OTP, PIN, or password over a phone call. Hang up immediately.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🔗</div>
+              <h4 data-key="tip3_h">Don't Click Unknown Links</h4>
+              <p data-key="tip3_p">Avoid clicking links received via SMS, WhatsApp, or email from unknown numbers or senders.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">✅</div>
+              <h4 data-key="tip4_h">Verify UPI Before Paying</h4>
+              <p data-key="tip4_p">Always double-check the receiver's UPI ID and name before confirming any payment.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🔑</div>
+              <h4 data-key="tip5_h">Use Strong Passwords</h4>
+              <p data-key="tip5_p">Use a mix of letters, numbers, and symbols. Never use your name, birthday, or "1234" as password.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🏆</div>
+              <h4 data-key="tip6_h">Beware of Lottery Scams</h4>
+              <p data-key="tip6_p">If you haven't bought a lottery ticket, you cannot have won one. "Free prize" messages are scams.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">📲</div>
+              <h4 data-key="tip7_h">Lock Your Phone</h4>
+              <p data-key="tip7_p">Always keep your phone screen locked with a PIN or fingerprint to prevent unauthorized access.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🏦</div>
+              <h4 data-key="tip8_h">Use Official Banking Apps</h4>
+              <p data-key="tip8_p">Only download your bank's app from Google Play Store or Apple App Store — never from websites.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="tool-panel hidden" id="tool-alerts">
+        <div class="panel-header">
+          <h3 data-key="alerts_panel_h">🔔 Security Alerts</h3>
+          <p data-key="alerts_panel_sub">Recent security activity from your account</p>
+        </div>
+        <div class="panel-body">
+          <div class="alerts-list" id="alerts-list"></div>
+          <button class="btn btn-outline" onclick="refreshAlerts()" style="margin-top:1rem;" data-key="refresh_btn">↻ Refresh Alerts</button>
+        </div>
+      </div>
+
+      <!-- ACCOUNT TRANSACTION HISTORY -->
+      <div class="tool-panel hidden" id="tool-history">
+        <div class="panel-header">
+          <h3 data-key="hist_panel_h">🏦 Check Account Activity</h3>
+          <p data-key="hist_panel_sub">Simulate your bank transaction history and detect suspicious transactions</p>
+        </div>
+        <div class="panel-body">
+          <div class="acc-form-row">
+            <div class="form-group" style="flex:1;margin-bottom:0;">
+              <label data-key="acc_label">Account Number</label>
+              <input type="tel" id="acc-number" data-key-placeholder="acc_ph" placeholder="Enter 10-16 digit account number" maxlength="16"/>
+              <span class="error-msg" id="acc-number-error"></span>
+            </div>
+            <button class="btn btn-primary acc-submit-btn" onclick="viewTransactions()" data-key="view_txn_btn">View Transactions →</button>
+          </div>
+          <div id="txn-result-area" style="display:none;">
+            <div class="txn-header-bar">
+              <div class="txn-acc-info">
+                <span class="txn-acc-label" data-key="acc_display_label">Account</span>
+                <span class="txn-acc-num" id="txn-acc-display"></span>
+              </div>
+              <div class="txn-summary" id="txn-summary"></div>
+            </div>
+            <div class="txn-table-wrapper">
+              <table class="txn-table" id="txn-table">
+                <thead>
+                  <tr>
+                    <th data-key="th_date">Date</th>
+                    <th data-key="th_type">Type</th>
+                    <th data-key="th_amount">Amount</th>
+                    <th data-key="th_party">Receiver / Sender</th>
+                    <th data-key="th_status">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="txn-tbody"></tbody>
+              </table>
+            </div>
+            <div class="txn-legend">
+              <span class="legend-item"><span class="badge badge-safe" data-key="legend_safe">✔ Verified</span> <span data-key="legend_safe_text">Safe transaction</span></span>
+              <span class="legend-item"><span class="badge badge-susp" data-key="legend_susp">⚠ Suspicious</span> <span data-key="legend_susp_text">High risk — review immediately</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end tool-panels -->
+  </div><!-- end dash-container -->
+</div><!-- end dashboard -->
+
+<!-- Loading Overlay -->
+<div class="loading-overlay hidden" id="loading-overlay">
+  <div class="loader-card">
+    <div class="spinner"></div>
+    <p id="loader-text">Analyzing...</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RuralShield — Cybersecurity Framework for Rural Digital Banking</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="goHome()" style="cursor:pointer;">
+      <span class="logo-icon">🛡</span>
+      <span class="logo-text">Rural<strong>Shield</strong></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="navTo('home')" class="nav-link" data-key="nav_home">Home</a></li>
+      <li><a href="#" onclick="navTo('features')" class="nav-link" data-key="nav_features">Features</a></li>
+      <li><a href="#" onclick="navTo('how-it-works')" class="nav-link" data-key="nav_how">How It Works</a></li>
+      <li><a href="#" onclick="showSection('login')" class="nav-link nav-cta" data-key="nav_login">Login →</a></li>
+      <!-- Language Toggle -->
+      <li>
+        <button class="lang-toggle" id="lang-toggle-btn" onclick="toggleLanguage()">
+          <span class="lang-icon">🌐</span>
+          <span id="lang-label">हिंदी</span>
+        </button>
+      </li>
+    </ul>
+    <div class="nav-right-mobile">
+      <button class="lang-toggle lang-toggle-sm" onclick="toggleLanguage()">
+        <span class="lang-icon">🌐</span>
+        <span id="lang-label-mobile">हिंदी</span>
+      </button>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== LANDING PAGE ===================== -->
+<div id="landing">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-key="hero_badge">🔒 Cybersecurity Awareness Initiative</div>
+      <h1 class="hero-title" data-key="hero_title">
+        Protecting <span class="highlight">Rural India</span><br/>from Digital Fraud
+      </h1>
+      <p class="hero-sub" data-key="hero_sub">
+        A comprehensive cybersecurity framework designed for rural banking users —
+        detect fraud, identify phishing, and stay safe online.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="showSection('login')" data-key="hero_cta">Get Started →</button>
+        <a href="#features" class="btn btn-outline" data-key="hero_learn">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">₹1.2T</span>
+          <span class="stat-label" data-key="stat1">Lost to cyber fraud annually</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">68%</span>
+          <span class="stat-label" data-key="stat2">Victims in rural areas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3x</span>
+          <span class="stat-label" data-key="stat3">Rise in UPI fraud since 2021</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shield-ring ring-1"></div>
+      <div class="shield-ring ring-2"></div>
+      <div class="shield-ring ring-3"></div>
+      <div class="shield-core">🛡</div>
+      <div class="orbit-dot dot-1">⚠️</div>
+      <div class="orbit-dot dot-2">🔐</div>
+      <div class="orbit-dot dot-3">✅</div>
+    </div>
+  </section>
+
+  <!-- PROBLEM STATEMENT -->
+  <section class="section problem-section" id="problem">
+    <div class="section-inner">
+      <div class="section-label" data-key="prob_label">The Problem</div>
+      <h2 class="section-title" data-key="prob_title">Why Rural Banking Users Are at Risk</h2>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="prob-icon">📱</div>
+          <h3 data-key="prob1_h">Rapid Digital Adoption</h3>
+          <p data-key="prob1_p">Rural users are rapidly adopting UPI and mobile banking without adequate cybersecurity education.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-icon">🎣</div>
+          <h3 data-key="prob2_h">Phishing Attacks</h3>
+          <p data-key="prob2_p">Fraudsters send fake SMS and WhatsApp links disguised as bank notifications to steal credentials.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-icon">📞</div>
+          <h3 data-key="prob3_h">OTP Fraud</h3>
+          <p data-key="prob3_p">Scammers pose as bank officials and trick users into sharing One-Time Passwords over phone calls.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-icon">🏆</div>
+          <h3 data-key="prob4_h">Lottery &amp; Prize Scams</h3>
+          <p data-key="prob4_p">Fake lottery and reward schemes lure rural users into transferring money to fraudulent UPI IDs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features-section" id="features">
+    <div class="section-inner">
+      <div class="section-label" data-key="feat_label">What We Offer</div>
+      <h2 class="section-title" data-key="feat_title">Powerful Security Features</h2>
+      <div class="features-grid">
+        <div class="feature-card fc-blue">
+          <div class="fc-icon">🔍</div>
+          <h3 data-key="feat1_h">Fraud Detection</h3>
+          <p data-key="feat1_p">Simulate UPI transactions and detect potentially fraudulent activities before you send money.</p>
+          <div class="fc-tag" data-key="feat1_tag">AI-Powered Rules</div>
+        </div>
+        <div class="feature-card fc-red">
+          <div class="fc-icon">🕵️</div>
+          <h3 data-key="feat2_h">Phishing Link Checker</h3>
+          <p data-key="feat2_p">Paste any suspicious URL and instantly know whether it's a phishing attempt or safe to visit.</p>
+          <div class="fc-tag" data-key="feat2_tag">Real-time Analysis</div>
+        </div>
+        <div class="feature-card fc-green">
+          <div class="fc-icon">📚</div>
+          <h3 data-key="feat3_h">Awareness Tips</h3>
+          <p data-key="feat3_p">Simple, easy-to-understand cybersecurity tips tailored for rural digital banking users.</p>
+          <div class="fc-tag" data-key="feat3_tag">Multilingual Ready</div>
+        </div>
+        <div class="feature-card fc-orange">
+          <div class="fc-icon">🔔</div>
+          <h3 data-key="feat4_h">Security Alerts</h3>
+          <p data-key="feat4_p">View simulated real-time alerts for suspicious activities, blocked logins, and verified transactions.</p>
+          <div class="fc-tag" data-key="feat4_tag">Live Feed</div>
+        </div>
+        <div class="feature-card fc-purple">
+          <div class="fc-icon">📲</div>
+          <h3 data-key="feat5_h">OTP Simulation</h3>
+          <p data-key="feat5_p">Experience how OTP-based authentication works and learn what to never share with strangers.</p>
+          <div class="fc-tag" data-key="feat5_tag">Secure Login</div>
+        </div>
+        <div class="feature-card fc-teal">
+          <div class="fc-icon">🛡</div>
+          <h3 data-key="feat6_h">Security Dashboard</h3>
+          <p data-key="feat6_p">A unified dashboard showing your security status, risk score, and recent activity at a glance.</p>
+          <div class="fc-tag" data-key="feat6_tag">Centralized View</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section howit-section" id="how-it-works">
+    <div class="section-inner">
+      <div class="section-label" data-key="how_label">Process</div>
+      <h2 class="section-title" data-key="how_title">How RuralShield Works</h2>
+      <div class="steps-timeline">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3 data-key="step1_h">Login Securely</h3>
+            <p data-key="step1_p">Enter your mobile number and verify with a simulated OTP. No passwords to remember.</p>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3 data-key="step2_h">Simulate Transactions</h3>
+            <p data-key="step2_p">Enter receiver details and amount. Our engine instantly checks for fraud patterns.</p>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3 data-key="step3_h">Check Suspicious Links</h3>
+            <p data-key="step3_p">Paste any URL you received via SMS or WhatsApp to verify if it's phishing or safe.</p>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3 data-key="step4_h">Learn &amp; Stay Safe</h3>
+            <p data-key="step4_p">Browse awareness tips and security alerts to build your cybersecurity knowledge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">🛡 RuralShield</div>
+      <p data-key="footer_tagline">Protecting rural India's digital future — one transaction at a time.</p>
+      <div class="footer-note" data-key="footer_note">⚠ Prototype for educational purposes only. Not a real banking product.</div>
+    </div>
+  </footer>
+
+</div><!-- end #landing -->
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login" class="page-section hidden">
+  <div class="auth-bg"><div class="auth-grid"></div></div>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <button class="back-btn" onclick="showSection('landing')" data-key="back_btn">← Back</button>
+        <div class="auth-logo">🛡</div>
+        <h2 data-key="login_title">RuralShield Login</h2>
+        <p data-key="login_sub">Secure OTP-based authentication</p>
+      </div>
+      <!-- Step 1: Mobile -->
+      <div id="step-mobile">
+        <div class="form-group">
+          <label data-key="mobile_label">Mobile Number</label>
+          <div class="input-row">
+            <span class="input-prefix">+91</span>
+            <input type="tel" id="mobile-input" data-key-placeholder="mobile_placeholder" placeholder="Enter 10-digit mobile number" maxlength="10"/>
+          </div>
+          <span class="error-msg" id="mobile-error"></span>
+        </div>
+        <button class="btn btn-primary full-width" onclick="sendOTP()" data-key="send_otp_btn">Send OTP →</button>
+        <div class="demo-hint" id="otp-demo-box" style="display:none;">
+          <span data-key="demo_otp_label">📱 Demo OTP:</span> <strong id="demo-otp-display"></strong>
+        </div>
+      </div>
+      <!-- Step 2: OTP -->
+      <div id="step-otp" style="display:none;">
+        <div class="otp-sent-info">
+          <span data-key="otp_sent">✅ OTP sent to +91</span> <span id="otp-mobile-display"></span>
+        </div>
+        <div class="form-group">
+          <label data-key="otp_label">Enter OTP</label>
+          <div class="otp-inputs">
+            <input type="tel" class="otp-digit" maxlength="1" id="otp0"/>
+            <input type="tel" class="otp-digit" maxlength="1" id="otp1"/>
+            <input type="tel" class="otp-digit" maxlength="1" id="otp2"/>
+            <input type="tel" class="otp-digit" maxlength="1" id="otp3"/>
+          </div>
+          <span class="error-msg" id="otp-error"></span>
+        </div>
+        <button class="btn btn-primary full-width" onclick="verifyOTP()" data-key="verify_btn">Verify &amp; Login →</button>
+        <button class="btn btn-ghost full-width" onclick="resendOTP()" data-key="resend_btn">Resend OTP</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div id="dashboard" class="page-section hidden">
+  <nav class="dash-nav">
+    <div class="dash-nav-inner">
+      <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <span class="logo-text">Rural<strong>Shield</strong></span>
+      </div>
+      <div class="dash-user">
+        <span class="user-badge" data-key="secured_badge">🟢 Secured</span>
+        <span class="user-mobile" id="dash-mobile-display"></span>
+        <!-- Language toggle in dashboard -->
+        <button class="lang-toggle" onclick="toggleLanguage()">
+          <span class="lang-icon">🌐</span>
+          <span id="lang-label-dash">हिंदी</span>
+        </button>
+        <button class="btn-danger" onclick="logout()" data-key="logout_btn">⏻ Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-container">
+    <!-- Welcome Bar -->
+    <div class="welcome-bar">
+      <div>
+        <h2 class="welcome-title" data-key="dash_title">Security Dashboard</h2>
+        <p class="welcome-sub" data-key="dash_sub">Stay protected. Monitor your digital safety in real-time.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:1.5rem;">
+        <div class="risk-meter">
+          <div class="risk-label" data-key="risk_label">Risk Level</div>
+          <div class="risk-value low" data-key="risk_val">LOW</div>
+        </div>
+        <button class="btn-danger" onclick="logout()" data-key="logout_btn2">⏻ Logout</button>
+      </div>
+    </div>
+
+    <!-- Quick Cards -->
+    <div class="quick-cards">
+      <div class="quick-card qc-blue" onclick="openTool('fraud')">
+        <div class="qc-icon">🔍</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_fraud_title">Fraud Detector</div>
+          <div class="qc-sub" data-key="qc_fraud_sub">Simulate a transaction</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-red" onclick="openTool('phishing')">
+        <div class="qc-icon">🕵️</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_phish_title">Phishing Checker</div>
+          <div class="qc-sub" data-key="qc_phish_sub">Check suspicious links</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-green" onclick="openTool('tips')">
+        <div class="qc-icon">📚</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_tips_title">Awareness Tips</div>
+          <div class="qc-sub" data-key="qc_tips_sub">Learn to stay safe</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-orange" onclick="openTool('alerts')">
+        <div class="qc-icon">🔔</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_alert_title">Security Alerts</div>
+          <div class="qc-sub" data-key="qc_alert_sub">View recent activity</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+      <div class="quick-card qc-teal" onclick="openTool('history')">
+        <div class="qc-icon">🏦</div>
+        <div class="qc-info">
+          <div class="qc-title" data-key="qc_hist_title">Account Activity</div>
+          <div class="qc-sub" data-key="qc_hist_sub">Check transaction history</div>
+        </div>
+        <div class="qc-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Tool Panels -->
+    <div class="tool-panels">
+
+      <!-- FRAUD DETECTION -->
+      <div class="tool-panel" id="tool-fraud">
+        <div class="panel-header">
+          <h3 data-key="fraud_panel_h">🔍 Fraud Detection Simulator</h3>
+          <p data-key="fraud_panel_sub">Enter transaction details to check for potential fraud</p>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label data-key="recv_name_label">Receiver Name</label>
+            <input type="text" id="recv-name" data-key-placeholder="recv_name_ph" placeholder="e.g. Ramesh Kumar"/>
+            <span class="error-msg" id="recv-name-error"></span>
+          </div>
+          <div class="form-group">
+            <label data-key="recv_upi_label">Receiver UPI ID</label>
+            <input type="text" id="recv-upi" data-key-placeholder="recv_upi_ph" placeholder="e.g. ramesh@upi"/>
+            <span class="error-msg" id="recv-upi-error"></span>
+          </div>
+          <div class="form-group">
+            <label data-key="amount_label">Amount (₹)</label>
+            <input type="text" id="trans-amount" data-key-placeholder="amount_ph" placeholder="e.g. 500"/>
+            <span class="error-msg" id="trans-amount-error"></span>
+          </div>
+          <button class="btn btn-primary" onclick="checkFraud()" data-key="check_txn_btn">Check Transaction →</button>
+          <div class="result-box" id="fraud-result" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- PHISHING -->
+      <div class="tool-panel hidden" id="tool-phishing">
+        <div class="panel-header">
+          <h3 data-key="phish_panel_h">🕵️ Phishing Link Checker</h3>
+          <p data-key="phish_panel_sub">Paste a URL to check if it's safe or a phishing attempt</p>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label data-key="url_label">Suspicious URL</label>
+            <input type="text" id="phishing-url" data-key-placeholder="url_ph" placeholder="https://example.com"/>
+            <span class="error-msg" id="phishing-url-error"></span>
+          </div>
+          <button class="btn btn-primary" onclick="checkPhishing()" data-key="analyze_btn">Analyze Link →</button>
+          <div class="result-box" id="phishing-result" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div class="tool-panel hidden" id="tool-tips">
+        <div class="panel-header">
+          <h3 data-key="tips_panel_h">📚 Rural Cybersecurity Awareness</h3>
+          <p data-key="tips_panel_sub">Simple tips to keep your digital money safe</p>
+        </div>
+        <div class="panel-body">
+          <div class="tips-grid">
+            <div class="tip-card">
+              <div class="tip-icon">🚫</div>
+              <h4 data-key="tip1_h">Never Share Your OTP</h4>
+              <p data-key="tip1_p">Your OTP is private. Never share it with anyone — not even someone claiming to be from your bank.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">📞</div>
+              <h4 data-key="tip2_h">Banks Never Call for OTP</h4>
+              <p data-key="tip2_p">Legitimate banks never ask for OTP, PIN, or password over a phone call. Hang up immediately.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🔗</div>
+              <h4 data-key="tip3_h">Don't Click Unknown Links</h4>
+              <p data-key="tip3_p">Avoid clicking links received via SMS, WhatsApp, or email from unknown numbers or senders.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">✅</div>
+              <h4 data-key="tip4_h">Verify UPI Before Paying</h4>
+              <p data-key="tip4_p">Always double-check the receiver's UPI ID and name before confirming any payment.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🔑</div>
+              <h4 data-key="tip5_h">Use Strong Passwords</h4>
+              <p data-key="tip5_p">Use a mix of letters, numbers, and symbols. Never use your name, birthday, or "1234" as password.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🏆</div>
+              <h4 data-key="tip6_h">Beware of Lottery Scams</h4>
+              <p data-key="tip6_p">If you haven't bought a lottery ticket, you cannot have won one. "Free prize" messages are scams.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">📲</div>
+              <h4 data-key="tip7_h">Lock Your Phone</h4>
+              <p data-key="tip7_p">Always keep your phone screen locked with a PIN or fingerprint to prevent unauthorized access.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🏦</div>
+              <h4 data-key="tip8_h">Use Official Banking Apps</h4>
+              <p data-key="tip8_p">Only download your bank's app from Google Play Store or Apple App Store — never from websites.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="tool-panel hidden" id="tool-alerts">
+        <div class="panel-header">
+          <h3 data-key="alerts_panel_h">🔔 Security Alerts</h3>
+          <p data-key="alerts_panel_sub">Recent security activity from your account</p>
+        </div>
+        <div class="panel-body">
+          <div class="alerts-list" id="alerts-list"></div>
+          <button class="btn btn-outline" onclick="refreshAlerts()" style="margin-top:1rem;" data-key="refresh_btn">↻ Refresh Alerts</button>
+        </div>
+      </div>
+
+      <!-- ACCOUNT TRANSACTION HISTORY -->
+      <div class="tool-panel hidden" id="tool-history">
+        <div class="panel-header">
+          <h3 data-key="hist_panel_h">🏦 Check Account Activity</h3>
+          <p data-key="hist_panel_sub">Simulate your bank transaction history and detect suspicious transactions</p>
+        </div>
+        <div class="panel-body">
+          <div class="acc-form-row">
+            <div class="form-group" style="flex:1;margin-bottom:0;">
+              <label data-key="acc_label">Account Number</label>
+              <input type="tel" id="acc-number" data-key-placeholder="acc_ph" placeholder="Enter 10-16 digit account number" maxlength="16"/>
+              <span class="error-msg" id="acc-number-error"></span>
+            </div>
+            <button class="btn btn-primary acc-submit-btn" onclick="viewTransactions()" data-key="view_txn_btn">View Transactions →</button>
+          </div>
+          <div id="txn-result-area" style="display:none;">
+            <div class="txn-header-bar">
+              <div class="txn-acc-info">
+                <span class="txn-acc-label" data-key="acc_display_label">Account</span>
+                <span class="txn-acc-num" id="txn-acc-display"></span>
+              </div>
+              <div class="txn-summary" id="txn-summary"></div>
+            </div>
+            <div class="txn-table-wrapper">
+              <table class="txn-table" id="txn-table">
+                <thead>
+                  <tr>
+                    <th data-key="th_date">Date</th>
+                    <th data-key="th_type">Type</th>
+                    <th data-key="th_amount">Amount</th>
+                    <th data-key="th_party">Receiver / Sender</th>
+                    <th data-key="th_status">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="txn-tbody"></tbody>
+              </table>
+            </div>
+            <div class="txn-legend">
+              <span class="legend-item"><span class="badge badge-safe" data-key="legend_safe">✔ Verified</span> <span data-key="legend_safe_text">Safe transaction</span></span>
+              <span class="legend-item"><span class="badge badge-susp" data-key="legend_susp">⚠ Suspicious</span> <span data-key="legend_susp_text">High risk — review immediately</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end tool-panels -->
+  </div><!-- end dash-container -->
+</div><!-- end dashboard -->
+
+<!-- Loading Overlay -->
+<div class="loading-overlay hidden" id="loading-overlay">
+  <div class="loader-card">
+    <div class="spinner"></div>
+    <p id="loader-text">Analyzing...</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
